@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Trabalhos · acesso escolar</title>
+    <!-- Fonte legível e design limpo (sem necessidade de login) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <!-- Ícones simples (fontawesome grátis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f3f8;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* cabeçalho simples */
+        .header {
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .header h1 {
+            font-weight: 600;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0f2b4b, #1e4a6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+        }
+
+        .badge {
+            background: #d4e2ed;
+            color: #1e3a5f;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            margin-top: 0.25rem;
+            border: 1px solid rgba(0,0,0,0.03);
+            backdrop-filter: blur(2px);
+        }
+
+        .badge i {
+            margin-right: 6px;
+            color: #2c5779;
+        }
+
+        .sub {
+            color: #475569;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            border-left: 4px solid #8bb9d7;
+            padding-left: 1rem;
+            background: #ffffffb3;
+            border-radius: 0 8px 8px 0;
+            width: fit-content;
+            padding: 0.5rem 1.2rem 0.5rem 1rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        /* cards de links */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            box-shadow: 0 8px 22px -8px rgba(0,35,60,0.15), 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .card:hover {
+            background: #ffffff;
+            border-color: #cbddec;
+            box-shadow: 0 14px 28px -10px rgba(22, 60, 90, 0.25);
+            transform: scale(1.01) translateY(-2px);
+        }
+
+        .card-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 2 1 250px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(125deg, #e6eef9, #d5e3f0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1f4970;
+            font-size: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.9), 0 4px 6px rgba(0, 30, 50, 0.08);
+        }
+
+        .card-text h3 {
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #0b2b44;
+            margin-bottom: 0.15rem;
+        }
+
+        .card-text .aluno {
+            font-size: 0.95rem;
+            color: #416a8b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .card-text .aluno i {
+            font-size: 0.8rem;
+            color: #6d8dab;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-link {
+            background: #f8fcff;
+            border: 1px solid #b9d1e7;
+            border-radius: 40px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+            color: #1c4b72;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.15s, border 0.15s;
+            box-shadow: 0 2px 4px rgba(0,20,40,0.04);
+        }
+
+        .btn-link i {
+            font-size: 0.9rem;
+            color: #3f6b93;
+        }
+
+        .btn-link:hover {
+            background: #e1effa;
+            border-color: #7ea9cf;
+            color: #0b314b;
+            text-decoration: none;
+        }
+
+        .btn-link:active {
+            background: #cde1f2;
+            transform: translateY(1px);
+        }
+
+        .btn-copy {
+            background: transparent;
+            border: 1px solid #cadced;
+            border-radius: 40px;
+            width: 2.7rem;
+            height: 2.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #406e92;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .btn-copy:hover {
+            background: #ffffff;
+            border-color: #8bb3d3;
+            color: #1c4b72;
+            transform: scale(1.04);
+        }
+
+        .btn-copy.copied {
+            background: #ddedf8;
+            border-color: #5f9bc0;
+            color: #0f3b5c;
+            position: relative;
+        }
+
+        .btn-copy.copied::after {
+            content: 'copiado!';
+            position: absolute;
+            bottom: -28px;
+            background: #1d3f5e;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            white-space: nowrap;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            pointer-events: none;
+        }
+
+        /* área de dica rápida */
+        .info-box {
+            margin-top: 3rem;
+            background: #e4edf6;
+            border-radius: 40px;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            border: 1px solid #c5d9ec;
+            color: #1e3f5c;
+        }
+
+        .info-box p {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .info-box i {
+            font-size: 1.5rem;
+            color: #2c6185;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            font-size: 0.9rem;
+            color: #627d96;
+            border-top: 1px dashed #b7cfdf;
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note span i {
+            margin-right: 6px;
+            color: #2f6182;
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 1.5rem 1rem; }
+            .card { padding: 1.2rem; }
+            .card-actions { width: 100%; justify-content: flex-start; }
+            .btn-link { flex: 1; justify-content: center; }
+            .header h1 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- cabeçalho amigável -->
+        <div class="header">
+            <h1><i class="fas fa-book-open" style="color: #1f4b74; margin-right: 10px;"></i>trabalhos . escola</h1>
+            <div class="badge">
+                <i class="fas fa-shield-alt"></i> acesso direto · sem login · PC escolar
+            </div>
+            <div class="sub">
+                <i class="fas fa-paperclip" style="margin-right: 8px;"></i>links abertos (Canva) — clique e visualize sem conta
+            </div>
+        </div>
+
+        <!-- lista de trabalhos -->
+        <div class="links-grid">
+            <!-- CARD 1: Matheus -->
+            <div class="card" id="card-matheus">
+                <div class="card-info">
+                    <div class="card-icon"><i class="fas fa-paint-brush"></i></div>
+                    <div class="card-text">
+                        <h3>Apresentação Matheus</h3>
+                        <div class="aluno"><i class="fas fa-graduation-cap"></i> Matheus · trabalho de história?</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://www.canva.com/design/DAHCQBAcNgM/TgoeoO7sHIzbOuzO22BtcA/edit?utm_content=DAHCQBAcNgM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" 
+                       class="btn-link" 
+                       target="_blank" 
+                       rel="noopener noreferrer">
+                       <i class="fas fa-external-link-alt"></i> abrir trabalho
+                    </a>
+                    <button class="btn-copy" data-link="https://www.canva.com/design/DAHCQBAcNgM/TgoeoO7sHIzbOuzO22BtcA/edit?utm_content=DAHCQBAcNgM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" title="copiar link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 2: Bernardo -->
+            <div class="card" id="card-bernardo">
+                <div class="card-info">
+                    <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="card-text">
+                        <h3>Projeto Bernardo</h3>
+                        <div class="aluno"><i class="fas fa-graduation-cap"></i> Bernardo · design / ciências</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://www.canva.com/design/DAHCXz0n6Ug/qctrWfydYuba4XlcuQNwAw/edit?utm_content=DAHCXz0n6Ug&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" 
+                       class="btn-link" 
+                       target="_blank" 
+                       rel="noopener noreferrer">
+                       <i class="fas fa-external-link-alt"></i> abrir trabalho
+                    </a>
+                    <button class="btn-copy" data-link="https://www.canva.com/design/DAHCXz0n6Ug/qctrWfydYuba4XlcuQNwAw/edit?utm_content=DAHCXz0n6Ug&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" title="copiar link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- dica de uso em computadores da escola -->
+        <div class="info-box">
+            <p><i class="fas fa-school"></i> <strong>PC da escola?</strong> Os links abrem direto no navegador, sem pedir login. Você pode copiar o link com o botão ao lado.</p>
+            <p style="font-size:0.95rem"><i class="fas fa-arrow-right"></i> só clicar e ver</p>
+        </div>
+
+        <!-- dica extra e informação de links -->
+        <div class="footer-note">
+            <span><i class="far fa-clipboard"></i> links dos trabalhos (canva · editável) </span>
+            <span><i class="fas fa-user-graduate"></i> prof° pode acessar sem conta </span>
+            <span><i class="fas fa-sync-alt"></i> atualizado 2025</span>
+        </div>
+    </div>
+
+    <!-- script simples para cópia e feedback (sem dependências) -->
+    <script>
+        (function() {
+            // seleciona todos os botões de cópia
+            const copyButtons = document.querySelectorAll('.btn-copy');
+            
+            // função para remover "copied" de todos os botões (timeout)
+            function removeCopiedClass(btn) {
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    // também troca o ícone de volta (já está no i)
+                    const icon = btn.querySelector('i');
+                    if (icon) {
+                        icon.className = 'fas fa-link';
+                    }
+                }, 1600);
+            }
+
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const link = this.getAttribute('data-link');
+                    
+                    // copia para área de transferência
+                    navigator.clipboard.writeText(link).then(() => {
+                        // remove a classe de outros botões (para não acumular)
+                        copyButtons.forEach(btn => btn.classList.remove('copied'));
+                        
+                        // adiciona classe de feedback e muda ícone
+                        this.classList.add('copied');
+                        const icon = this.querySelector('i');
+                        if (icon) {
+                            icon.className = 'fas fa-check';
+                        }
+                        
+                        // remove classe após 1.6s
+                        removeCopiedClass(this);
+                    }).catch(err => {
+                        // fallback para navegadores sem clipboard (raro)
+                        alert('Use Ctrl+C para copiar o link manualmente.');
+                    });
+                });
+            });
+
+            // (opcional) prevenir que o botão direito ou algo atrapalhe
+        })();
+    </script>
+
+    <!-- mensagem de boas-vindas leve (sem log) -->
+    <noscript>
+        <div style="background:#ffefcf; padding:1rem; border-radius:20px; margin-top:1rem;">Seu navegador está com JavaScript desabilitado — os botões de cópia não funcionarão, mas os links continuam disponíveis.</div>
+    </noscript>
+</body>
+</html>
